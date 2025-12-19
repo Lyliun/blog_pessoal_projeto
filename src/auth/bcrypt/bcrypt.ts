@@ -1,13 +1,14 @@
+import * as bcrypt from 'bcrypt';
+
 export class Bcrypt {
   async criptografarSenha(senha: string): Promise<string> {
-    const saltRounds: number = 10;
-    const bcrypt = await import('bcrypt');
-    const hashedPassword = await bcrypt.hash(senha, saltRounds);
-    return hashedPassword;
+    return bcrypt.hash(senha, 10);
   }
 
-  async compararSenha(senha: string, hashedPassword: string): Promise<boolean> {
-    const bcrypt = await import('bcrypt');
-    return bcrypt.compare(senha, hashedPassword);
+  async compararSenha(
+    senhaDigitada: string,
+    senhaBanco: string,
+  ): Promise<boolean> {
+    return bcrypt.compare(senhaDigitada, senhaBanco);
   }
 }

@@ -45,7 +45,7 @@ export class authService {
       usuario: buscaUsuario?.usuario,
       senha: '',
       foto: buscaUsuario?.foto,
-      token: `Bearer ${this.jwtService.sign(payload)}`,
+      token: this.jwtService.sign(payload),
     };
   }
 }

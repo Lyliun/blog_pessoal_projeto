@@ -6,6 +6,7 @@ import { LocalStrategy } from './strategy/local.strategy';
 import { Bcrypt } from './bcrypt/bcrypt';
 import { jwtConstants } from './constants/constants';
 import { UsuarioModule } from '../usuario/usuario.module';
+import { JwtStrategy } from './strategy/jwt.strategy';
 
 @Module({
   imports: [
@@ -16,7 +17,7 @@ import { UsuarioModule } from '../usuario/usuario.module';
     }),
   ],
   controllers: [AuthController],
-  providers: [authService, Bcrypt, LocalStrategy],
+  providers: [authService, Bcrypt, LocalStrategy, JwtStrategy],
   exports: [authService, Bcrypt],
 })
 export class AuthModule {}

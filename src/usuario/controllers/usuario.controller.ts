@@ -17,6 +17,12 @@ import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
 export class UsuarioController {
   constructor(private readonly usuarioService: UsuarioService) {}
 
+  @Post('/cadastrar')
+  @HttpCode(HttpStatus.CREATED)
+  create(@Body() usuario: Usuario): Promise<Usuario> {
+    return this.usuarioService.create(usuario);
+  }
+
   @UseGuards(JwtAuthGuard)
   @Get('/all')
   @HttpCode(HttpStatus.OK)
@@ -29,13 +35,6 @@ export class UsuarioController {
   @HttpCode(HttpStatus.OK)
   async findById(@Param('id') id: number): Promise<Usuario> {
     return this.usuarioService.findById(id);
-  }
-
-  @UseGuards(JwtAuthGuard)
-  @Post('/cadastrar')
-  @HttpCode(HttpStatus.CREATED)
-  create(@Body() usuario: Usuario): Promise<Usuario> {
-    return this.usuarioService.create(usuario);
   }
 
   @UseGuards(JwtAuthGuard)
