@@ -14,7 +14,9 @@ export class PostagemService {
   ) {}
 
   async findAll(): Promise<Postagem[]> {
-    return this.postagemRepository.find();
+    return this.postagemRepository.find({
+      relations: { tema: true, usuario: true },
+    });
   }
 
   async findById(id: number): Promise<Postagem> {
@@ -22,6 +24,7 @@ export class PostagemService {
       where: {
         id,
       },
+      relations: { tema: true, usuario: true },
     });
 
     if (!postagem) {
@@ -56,6 +59,7 @@ export class PostagemService {
       where: {
         titulo: ILike(`%${titulo}%`),
       },
+      relations: { tema: true, usuario: true },
     });
   }
 }
