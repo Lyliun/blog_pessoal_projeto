@@ -1,7 +1,7 @@
 import { forwardRef, Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { AuthController } from './controllers/auth.controller';
-import { authService } from './services/auth.service';
+import { AuthService } from './services/auth.service';
 import { LocalStrategy } from './strategy/local.strategy';
 import { Bcrypt } from './bcrypt/bcrypt';
 import { jwtConstants } from './constants/constants';
@@ -17,7 +17,7 @@ import { JwtStrategy } from './strategy/jwt.strategy';
     }),
   ],
   controllers: [AuthController],
-  providers: [authService, Bcrypt, LocalStrategy, JwtStrategy],
-  exports: [authService, Bcrypt],
+  providers: [AuthService, Bcrypt, LocalStrategy, JwtStrategy],
+  exports: [AuthService, Bcrypt],
 })
 export class AuthModule {}

@@ -14,7 +14,10 @@ import {
 import { JwtStrategy } from '../../auth/strategy/jwt.strategy';
 import { Tema } from '../entities/tema.entity';
 import { TemaService } from '../services/tema.service';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 
+@ApiTags('Tema')
+@ApiBearerAuth()
 @UseGuards(JwtStrategy)
 @Controller('/temas')
 export class TemaController {

@@ -6,13 +6,15 @@ import {
   Request,
   UseGuards,
 } from '@nestjs/common';
-import { authService } from '../services/auth.service';
+import { AuthService } from '../services/auth.service';
 import { LocalAuthGuard } from '../guard/local-auth.guard';
 import { UsuarioLogin } from '../entities/usuariologin.entity';
+import { ApiTags } from '@nestjs/swagger';
 
+@ApiTags('Auth')
 @Controller('usuario')
 export class AuthController {
-  constructor(private readonly authService: authService) {}
+  constructor(private readonly authService: AuthService) {}
 
   @UseGuards(LocalAuthGuard)
   @Post('/login')

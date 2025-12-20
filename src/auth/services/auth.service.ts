@@ -1,32 +1,31 @@
-import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { UsuarioService } from '../../usuario/services/usuario.service';
 import { JwtService } from '@nestjs/jwt';
 import { Bcrypt } from '../bcrypt/bcrypt';
 import { UsuarioLogin } from '../entities/usuariologin.entity';
+import { Usuario } from '../../usuario/entities/usuario.entity';
 
 @Injectable()
-export class authService {
+export class AuthService {
   constructor(
     private usuarioService: UsuarioService,
     private jwtService: JwtService,
     private bcrypt: Bcrypt,
   ) {}
-
-  async validateUser(usuario: string, senha: string): Promise<any> {
+  async validateUser(usuario: string, senha: string): Promise<Usuario | null> {
     const buscaUsuario = await this.usuarioService.findByUsuario(usuario);
 
-    if (!buscaUsuario)
-      throw new HttpException('Usuário não encontrado', HttpStatus.NOT_FOUND);
+    if (!buscaUsuario) {
+      return null;
+    }
 
     const validaSenha = await this.bcrypt.compararSenha(
       senha,
       buscaUsuario.senha,
     );
 
-    if (buscaUsuario && validaSenha) {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { senha, ...resposta } = buscaUsuario;
-      return resposta;
+    if (validaSenha) {
+      return buscaUsuario;
     }
 
     return null;
